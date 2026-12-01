@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1512">
+  <title>FreshScan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header class="barra">
+    <h1>Fresh<span>Scan</span></h1>
+    <span id="estado-conexion" class="pildora">Iniciando…</span>
+  </header>
+
+  <main>
+    <section class="visor">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="foto" alt="Foto subida" hidden>
+      <div class="guia" aria-hidden="true"></div>
+      <p id="aviso" class="aviso" hidden></p>
+    </section>
+
+    <section id="resultado" class="resultado neutro" aria-live="polite">
+      <div class="res-cabecera">
+        <span id="res-emoji" class="emoji">🔍</span>
+        <div>
+          <p id="res-fruta" class="fruta">Apunta a una fruta</p>
+          <p id="res-estado" class="estado">Manzana, banano o mandarina</p>
+        </div>
+      </div>
+      <div class="confianza" id="res-confianza">
+        <div class="barra-fondo"><div id="res-barra" class="barra-relleno"></div></div>
+        <span id="res-porcentaje">0 %</span>
+      </div>
+    </section>
+
+    <section class="controles">
+      <button id="btn-pausa" type="button">⏸ Pausar</button>
+      <label class="boton secundario">
+        📷 Subir foto
+        <input id="input-foto" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+    </section>
+
+    <p class="nota">Modelos preentrenados:
+      <a href="https://huggingface.co/openai/clip-vit-base-patch32" target="_blank" rel="noopener">CLIP</a> (identifica la fruta) y
+      <a href="https://huggingface.co/bluebird089/test-vit" target="_blank" rel="noopener">ViT</a> (fresca / podrida).
+      Coloca una sola fruta dentro del recuadro.</p>
+  </main>
+
+  <canvas id="lienzo" width="320" height="320" hidden></canvas>
+  <script>window.FRESHSCAN = {{ config | tojson }};</script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

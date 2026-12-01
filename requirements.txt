@@ -1,0 +1,10 @@
+# Instalar PyTorch para CPU primero (más liviano):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Luego:
+#   pip install -r requirements.txt
+flask
+torch
+transformers
+pillow
+cryptography
+qrcode
